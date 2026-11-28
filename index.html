@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TheRealGeo – Offizielle App-Downloads</title>
+    <style>
+        :root {
+            --bg-color: #0b0b0d;
+            --surface-color: #16161a;
+            --card-hover: #1e1e24;
+            --accent-blue: #0a84ff;
+            --accent-blue-hover: #0070e0;
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --success-green: #22c55e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Header / Hero */
+        header {
+            background: radial-gradient(circle at top, rgba(10, 132, 255, 0.15) 0%, transparent 70%);
+            border-bottom: 1px solid var(--border-color);
+            padding: 60px 20px 50px 20px;
+            text-align: center;
+        }
+
+        .dev-badge {
+            display: inline-block;
+            background: rgba(10, 132, 255, 0.16);
+            color: var(--accent-blue);
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 6px 16px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+            border: 1px solid rgba(10, 132, 255, 0.3);
+        }
+
+        header h1 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            max-width: 580px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+        }
+
+        /* Haupt-Container */
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* App-Karte */
+        .app-showcase {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 32px;
+            margin-bottom: 40px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+        }
+
+        .app-top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .app-identity {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .app-icon-box {
+            width: 68px;
+            height: 68px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #0a84ff, #0055b3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #fff;
+            box-shadow: 0 6px 18px rgba(10, 132, 255, 0.35);
+            flex-shrink: 0;
+        }
+
+        .app-meta h2 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .version-pill {
+            background-color: rgba(34, 197, 94, 0.16);
+            color: var(--success-green);
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 12px;
+        }
+
+        .app-meta p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: 4px;
+        }
+
+        .app-tags {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.05);
+            padding: 3px 10px;
+            border-radius: 8px;
+        }
+
+        /* Download Button */
+        .download-area {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 6px;
+        }
+
+        .btn-download {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--accent-blue);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            padding: 14px 26px;
+            border-radius: 14px;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+            box-shadow: 0 6px 20px rgba(10, 132, 255, 0.4);
+        }
+
+        .btn-download:hover {
+            background-color: var(--accent-blue-hover);
+            transform: translateY(-2px);
+        }
+
+        .file-info {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        /* Screenshots */
+        .section-heading {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin: 26px 0 16px 0;
+            color: var(--text-main);
+        }
+
+        .screenshots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .screenshot-item {
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            background-color: #0b0b0d;
+            transition: transform 0.2s ease;
+        }
+
+        .screenshot-item:hover {
+            transform: scale(1.02);
+        }
+
+        .screenshot-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Changelog / Features */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin-top: 12px;
+        }
+
+        .feature-box {
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 16px;
+        }
+
+        .feature-box h4 {
+            color: var(--accent-blue);
+            font-size: 0.95rem;
+            margin-bottom: 6px;
+        }
+
+        .feature-box p {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        /* Installations-Anleitung */
+        .install-guide {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 26px 32px;
+            margin-bottom: 40px;
+        }
+
+        .install-guide h3 {
+            font-size: 1.2rem;
+            margin-bottom: 14px;
+        }
+
+        .install-steps {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .install-steps li {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .install-steps strong {
+            display: block;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        footer a {
+            color: var(--accent-blue);
+            text-decoration: none;
+        }
+
+        @media (max-width: 640px) {
+            .app-top-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .download-area {
+                align-items: flex-start;
+                width: 100%;
+            }
+            .btn-download {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <span class="dev-badge">TheRealGeo Development</span>
+    <h1>Meine Apps & Releases</h1>
+    <p>Direkter Download meiner eigenen Android-Apps – kostenlos, werbefrei und ohne Umwege.</p>
+</header>
+
+<div class="container">
+
+    <!-- =================================================================== -->
+    <!-- APP 1: XDo für Android                                              -->
+    <!-- =================================================================== -->
+    <section class="app-showcase">
+        <div class="app-top-bar">
+            <div class="app-identity">
+                <div class="app-icon-box">XDo</div>
+                <div class="app-meta">
+                    <h2>XDo für Android <span class="version-pill">v1.0.3</span></h2>
+                    <p>Smarter, schneller To-Do- & Aufgaben-Manager mit nativen Erinnerungen.</p>
+                    <div class="app-tags">
+                        <span class="tag">Android 8.0+</span>
+                        <span class="tag">100 % Offline / Lokal</span>
+                        <span class="tag">Dark & Light Mode</span>
+                        <span class="tag">DE / EN</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="download-area">
+                <a href="xdo-v1.0.3.apk" class="btn-download" download>
+                    <span>⬇ APK Herunterladen</span>
+                </a>
+                <span class="file-info">Signed Release APK • v1.0.3</span>
+            </div>
+        </div>
+
+        <!-- Screenshots -->
+        <h3 class="section-heading">Vorschau</h3>
+        <div class="screenshots-grid">
+            <div class="screenshot-item">
+                <img src="foto1.png" alt="XDo Heute Ansicht">
+            </div>
+            <div class="screenshot-item">
+                <img src="foto2.png" alt="XDo Task erstellen">
+            </div>
+            <div class="screenshot-item">
+                <img src="foto3.png" alt="XDo Kalender & Einstellungen">
+            </div>
+        </div>
+
+        <!-- Neuheiten in v1.0.3 -->
+        <h3 class="section-heading">Neu in Version 1.0.3</h3>
+        <div class="features-grid">
+            <div class="feature-box">
+                <h4>🎨 6 Task-Farben</h4>
+                <p>Markiere Aufgaben mit Blau, Rot, Gelb, Grün, Pink oder Orange für maximale Übersicht.</p>
+            </div>
+            <div class="feature-box">
+                <h4>⏰ Interaktive Benachrichtigungen</h4>
+                <p>Hake Aufgaben direkt in der Benachrichtigung als „Erledigt“ ab oder verschiebe sie per Klick um 5 Minuten.</p>
+            </div>
+            <div class="feature-box">
+                <h4>📅 Eigener Kalender- & Zeit-Picker</h4>
+                <p>Komplett neu gestaltete Datums- und Uhrzeitauswahl im cleanen XDo-Design.</p>
+            </div>
+            <div class="feature-box">
+                <h4>✨ Smoothe Animationen</h4>
+                <p>Gleitende Navigation zwischen „Heute“, „Eingang“ und „Kalender“ sowie flüssige Swipe-Gesten.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VORLAGE FÜR WEITERE APPS (Einfach einkommentieren, sobald bereit)   -->
+    <!-- =================================================================== -->
+    <!--
+    <section class="app-showcase">
+        <div class="app-top-bar">
+            <div class="app-identity">
+                <div class="app-icon-box">App</div>
+                <div class="app-meta">
+                    <h2>Nächste App <span class="version-pill">v1.0.0</span></h2>
+                    <p>Kurze Beschreibung deiner nächsten App.</p>
+                </div>
+            </div>
+            <div class="download-area">
+                <a href="meine-naechste-app.apk" class="btn-download" download>
+                    <span>⬇ APK Herunterladen</span>
+                </a>
+                <span class="file-info">Signed Release APK • v1.0.0</span>
+            </div>
+        </div>
+    </section>
+    -->
+
+    <!-- Installationshilfe für Besucher -->
+    <section class="install-guide">
+        <h3>📲 So installierst du die APK auf Android</h3>
+        <ul class="install-steps">
+            <li>
+                <strong>1. Datei herunterladen</strong>
+                Tippe oben auf den blauen Button „APK Herunterladen“.
+            </li>
+            <li>
+                <strong>2. Datei öffnen</strong>
+                Öffne die heruntergeladene Datei in der Benachrichtigungsleiste oder im Ordner „Downloads“.
+            </li>
+            <li>
+                <strong>3. Installation bestätigen</strong>
+                Falls Android danach fragt, erlaube einmalig „Apps aus dieser Quelle installieren“ und tippe auf „Installieren“.
+            </li>
+        </ul>
+    </section>
+
+</div>
+
+<footer>
+    <p>&copy; 2026 <a href="https://therealgeo.de">TheRealGeo</a> • Alle Rechte vorbehalten</p>
+</footer>
+
+</body>
+</html>
